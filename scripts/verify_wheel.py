@@ -9,6 +9,8 @@ import subprocess
 import tempfile
 import zipfile
 
+from root_requirement import root_requirement
+
 
 REQUIRED_MEMBERS = {
     "cms_combine/bin/combine",
@@ -58,7 +60,7 @@ def main() -> int:
         wheel_metadata = archive.read(wheel_name).decode()
         if (
             "Name: higgs-combine-tool" not in metadata
-            or "Requires-Dist: root==0.1a12" not in metadata
+            or f"Requires-Dist: {root_requirement()}" not in metadata
         ):
             raise RuntimeError("Wheel metadata does not pin the expected ROOT distribution")
         expected_tag = f"Tag: py3-none-{args.expected_plat}"

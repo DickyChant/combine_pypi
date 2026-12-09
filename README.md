@@ -87,7 +87,7 @@ for the core executable. Four narrow packaging workarounds are currently
 required:
 
 1. ROOT 0.1a12's generated CMake target files contain the wheel-build staging
-   path `mock_site_packages/ROOT`. `scripts/prepare_root.py` validates the exact
+   path `mock_site_packages/ROOT`. `scripts/prepare_root.py` validates the project-pinned
    ROOT distribution version and relocates only that known fragment inside the
    isolated build environment.
 2. Combine v11.0.0 adds its `test` directory even with `BUILD_TESTS=OFF`, which
@@ -179,3 +179,27 @@ See `vendor/CombinedLimit/UPSTREAM_COMMIT` and `VENDORED.md` for the exact sourc
 and modifications. Combine and this packaging layer are distributed under the
 Apache License 2.0; both license copies are included in source and wheel
 metadata.
+
+
+## Dependency and upstream upgrade PRs
+
+All pull requests, including Dependabot updates, run the manylinux native build,
+wheel repair and verification, and smoke tests on Python 3.10, 3.13 and 3.14.
+These checks use the PyPI ROOT wheel and do not require CVMFS or CMSSW.
+The two exact ROOT requirements in `pyproject.toml` must agree; build preparation
+and artifact verification read that pin, and cibuildwheel installs it dynamically.
+The ROOT CMake layout checks still fail if the new wheel has an unexpected layout.
+
+Dependabot proposes pip and GitHub Actions updates weekly. The upstream watcher
+proposes Combine source and package-version upgrades on `automation/update-combine`
+instead of opening version-alert issues. It merges the existing packaging changes
+and backports with the upstream release, failing on conflicts for manual resolution.
+Review the provenance notes and refresh user-facing version examples in each upgrade.
+No upgrade is merged or published automatically.
+
+Enable **Allow GitHub Actions to create and approve pull requests** in the repository
+Actions settings. For unattended checks on generated upgrade PRs, configure
+`UPSTREAM_PR_TOKEN` with an App installation token or PAT allowed to write repository
+contents and pull requests. Without it, the watcher uses `GITHUB_TOKEN` and the
+resulting PR workflow may need maintainer approval. Dependabot's normal
+`pull_request` builds need no custom token or secrets.

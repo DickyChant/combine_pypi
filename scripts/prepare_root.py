@@ -11,7 +11,9 @@ from pathlib import Path
 import sys
 
 
-SUPPORTED_ROOT_DISTRIBUTION = "0.1a12"
+from root_requirement import root_requirement
+
+SUPPORTED_ROOT_DISTRIBUTION = root_requirement().split("==", 1)[1]
 BROKEN_CMAKE_FRAGMENT = "/mock_site_packages/"
 RELOCATED_CMAKE_FRAGMENT = "/site-packages/"
 
@@ -22,7 +24,7 @@ def locate_root() -> Path:
         raise RuntimeError(
             f"higgs-combine-tool expects root=={SUPPORTED_ROOT_DISTRIBUTION}; "
             f"found {version}. "
-            "The relocation workaround is deliberately version-specific."
+            "The installed distribution must match the project pin."
         )
     spec = importlib.util.find_spec("ROOT")
     if spec is None or not spec.submodule_search_locations:

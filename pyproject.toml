@@ -79,7 +79,7 @@ archs = ["x86_64"]
 build = "cp313-manylinux_x86_64"
 build-verbosity = 1
 before-all = "dnf install -y boost-devel eigen3-devel"
-before-build = "pip install root==0.1a12 auditwheel==6.7.0 patchelf==0.17.2.4"
+before-build = "pip install $(python {project}/scripts/root_requirement.py) auditwheel==6.7.0 patchelf==0.17.2.4"
 environment = { CMAKE_BUILD_PARALLEL_LEVEL = "4" }
 repair-wheel-command = "python {project}/scripts/repair_wheel.py --wheel {wheel} --dest-dir {dest_dir} --plat manylinux_2_28_x86_64"
 test-command = "python {project}/tests/smoke_test.py"
