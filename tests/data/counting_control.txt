@@ -1,0 +1,17 @@
+# Counting card with a control bin and an unconstrained background normalisation
+# (no bkgnorm_Pdf in the workspace), for combineTool.py -M Impacts.
+imax 2
+jmax 1
+kmax *
+------------
+bin          ch1    ch2
+observation  15     100
+------------
+bin          ch1      ch1         ch2
+process      signal   background  background
+process      0        1           1
+rate         5        10          100
+------------
+lumi  lnN    1.05     -           -
+bkg   lnN    -        1.10        -
+bkgnorm rateParam * background 1 [0,3]
