@@ -1,0 +1,18 @@
+# Formula rateParams listed before the parameters they depend on: text2workspace.py
+# must defer them until those exist (twice needs half, half needs base).
+imax 1
+jmax 1
+kmax *
+------------
+bin          b1
+observation  10
+------------
+bin          b1    b1
+process      sig   bkg
+process      0     1
+rate         2     8
+------------
+lumi  lnN    1.02  1.02
+twice rateParam b1 bkg @0*2 half
+half  rateParam b1 bkg @0/2 base
+base  rateParam b1 bkg 1 [0,5]
