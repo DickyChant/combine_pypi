@@ -39,7 +39,7 @@ def main() -> int:
 
     doctor = run(["higgs-combine-tool-doctor", "--json"])
     report = json.loads(doctor.stdout)
-    if not report["ok"] or report["higgs_combine_tool_version"] != "11.0.0.post2":
+    if not report["ok"] or report["higgs_combine_tool_version"] != "11.1.0.post1":
         raise RuntimeError(f"Unexpected doctor report: {report}")
 
     with tempfile.TemporaryDirectory(prefix="higgs-combine-tool-smoke-") as tmp:
@@ -66,7 +66,7 @@ def main() -> int:
             cwd=workdir,
         )
         print(fit.stdout)
-        if "<<< v11.0.0 >>>" not in fit.stdout or "Expected 50.0%" not in fit.stdout:
+        if "<<< v11.1.0 >>>" not in fit.stdout or "Expected 50.0%" not in fit.stdout:
             raise RuntimeError("Combine did not complete the expected blind limit")
 
         # Upstream regression test of PR #1345: on variable-width bins the pre-fit Asimov at

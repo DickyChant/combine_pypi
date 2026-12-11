@@ -1,8 +1,8 @@
 # Vendored Combine source
 
 `vendor/CombinedLimit` is derived from
-`cms-analysis/HiggsAnalysis-CombinedLimit` tag `v11.0.0`, commit
-`66f59f9a899b143dc95a1d6d866fab5df8850189`.
+`cms-analysis/HiggsAnalysis-CombinedLimit` tag `v11.1.0`, commit
+`32ec10560659dbbd12da045840f1bc7acd7c70a9`.
 
 Included paths:
 
@@ -31,7 +31,7 @@ Local modification:
   deferring it. The two comparisons are truth tests now, as in #1348.
   `tests/data/rateparam_formula_order.txt` and `tests/smoke_test.py` cover it.
 
-Backported upstream fix (version `11.0.0.post1`):
+Historical backport (original wheel version `11.0.0.post1`):
 
 - [cms-analysis/HiggsAnalysis-CombinedLimit#1345](https://github.com/cms-analysis/HiggsAnalysis-CombinedLimit/pull/1345),
   merged into `main` as commits `ea37fee`, `38a1e40` and `f46337c`, cherry-picked onto `v11.0.0`.
@@ -40,7 +40,7 @@ Backported upstream fix (version `11.0.0.post1`):
   conflict was an `#include` line in `VerticalInterpHistPdf.cc`; both includes are kept.
   The upstream regression test and its datacard are copied to `tests/data/`.
 
-Backported upstream fix (version `11.0.0.post2`):
+Historical backport (original wheel version `11.0.0.post2`):
 
 - [cms-analysis/HiggsAnalysis-CombinedLimit#1348](https://github.com/cms-analysis/HiggsAnalysis-CombinedLimit/pull/1348),
   merged into `main` as commit `b63b0c50`, applied unchanged to `python/tool_base/utils.py` (its
@@ -53,3 +53,8 @@ Backported upstream fix (version `11.0.0.post2`):
 The ROOT-wheel relocation is not a vendored-source change. It is applied only
 to the ephemeral build environment by `scripts/prepare_root.py` after an exact
 distribution-version check.
+
+Upgrade to `v11.1.0` (wheel `11.1.0.post1`): `scripts/update_combine.py v11.1.0` merged the release with
+the packaging changes and the three backports above without conflicts; none of them is in v11.1.0.
+The vendored tree equals an independent v11.1.0 + #1345 vendoring of the same paths except for the
+#1348 and `ModelTools.py` fixes. Upstream `CMakeLists.txt` is identical in v11.0.0 and v11.1.0.
