@@ -1,8 +1,8 @@
 # `higgs-combine-tool`: a pip-installable CMS Combine experiment
 
 This repository builds an **unofficial, experimental** Linux wheel for the
-[CMS Higgs Combine tool](https://cms-analysis.github.io/HiggsAnalysis-CombinedLimit/v11.0.0/).
-The wheel contains Combine v11.0.0's native executable, shared library, Python
+[CMS Higgs Combine tool](https://cms-analysis.github.io/HiggsAnalysis-CombinedLimit/v11.1.0/).
+The wheel contains Combine v11.1.0's native executable, shared library, Python
 modules, command-line scripts, headers, and runtime model data. ROOT itself is
 provided by the official [`root` PyPI wheel](https://pypi.org/project/root/).
 
@@ -22,7 +22,7 @@ Download the `higgs-combine-tool-wheel` artifact from a successful
 python3.13 -m pip install virtualenv
 python3.13 -m virtualenv .venv
 source .venv/bin/activate
-python -m pip install ./higgs_combine_tool-11.0.0.post2-*.whl
+python -m pip install ./higgs_combine_tool-11.1.0.post1-*.whl
 
 combine --help
 text2workspace.py card.txt -o workspace.root
@@ -63,12 +63,12 @@ distribution.
 
 ## Current support boundary
 
-- Combine source: tag `v11.0.0`, commit
-  `66f59f9a899b143dc95a1d6d866fab5df8850189`, plus the backported fix of
+- Combine source: tag `v11.1.0`, commit
+  `32ec10560659dbbd12da045840f1bc7acd7c70a9`, plus the backported fix of
   [cms-analysis/HiggsAnalysis-CombinedLimit#1345](https://github.com/cms-analysis/HiggsAnalysis-CombinedLimit/pull/1345)
   (see [VENDORED.md](VENDORED.md)). Without it, ROOT 6.36+ multiplies every bin of the
   pre-fit Asimov, the vertical-morphing template caches and the `FitDiagnostics`
-  shapes by the bin width on variable-width binning. Since `11.0.0.post2` it also carries
+  shapes by the bin width on variable-width binning. It also carries
   [#1348](https://github.com/cms-analysis/HiggsAnalysis-CombinedLimit/pull/1348)'s
   `tool_base/utils.py`, without which `combineTool.py -M Impacts` stops with a `TypeError` under
   ROOT 6.40 whenever a parameter has no constraint pdf, and a local fix of the same kind in
@@ -95,7 +95,7 @@ required:
    path `mock_site_packages/ROOT`. `scripts/prepare_root.py` validates the project-pinned
    ROOT distribution version and relocates only that known fragment inside the
    isolated build environment.
-2. Combine v11.0.0 adds its `test` directory even with `BUILD_TESTS=OFF`, which
+2. Combine v11 (v11.0.0 and v11.1.0) adds its `test` directory even with `BUILD_TESTS=OFF`, which
    triggers a GoogleTest network fetch. The vendored CMake file is marked with a
    small guard so runtime wheels do not build tests.
 3. Its native install rules hard-code top-level `bin`, `lib`, and `include`
@@ -139,7 +139,7 @@ To produce and repair a wheel instead of using editable mode:
 ```bash
 python -m build --wheel --no-isolation
 python scripts/repair_wheel.py \
-  --wheel dist/higgs_combine_tool-11.0.0.post2-py3-none-linux_x86_64.whl \
+  --wheel dist/higgs_combine_tool-11.1.0.post1-py3-none-linux_x86_64.whl \
   --dest-dir wheelhouse \
   --plat manylinux_2_34_x86_64  # use the policy supported by the local host
 ```
@@ -149,7 +149,7 @@ For a clean end-to-end install test:
 ```bash
 python3.13 -m virtualenv .venv-test
 source .venv-test/bin/activate
-python -m pip install wheelhouse/higgs_combine_tool-11.0.0.post2-*.whl
+python -m pip install wheelhouse/higgs_combine_tool-11.1.0.post1-*.whl
 python tests/smoke_test.py
 ```
 
